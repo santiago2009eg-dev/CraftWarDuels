@@ -1,0 +1,70 @@
+# ==========================================================
+#  CraftWarDuels - Desarrollado por CraftWarMC
+# ==========================================================
+
+# Cuenta regresiva antes de empezar el combate (segundos)
+countdown-seconds: 5
+
+# Duración máxima de un duelo (segundos). 0 = sin límite.
+max-duration-seconds: 300
+
+# Segundos que se espera tras terminar un duelo antes de restaurar a los jugadores
+end-delay-seconds: 3
+
+# Segundos que dura una invitación de duelo con amigo
+invite-expire-seconds: 30
+
+# Kit usado en los duelos. Nombre de un kit o "random" (kit activo al azar).
+default-kit: random
+
+# Visión nocturna automática dentro del duelo (se quita al terminar)
+night-vision: true
+
+# Si es true, al terminar se manda al jugador a la salida de la arena en vez de a su ubicación original.
+# (La ubicación original es la recomendada.)
+use-exit-location: false
+
+# Al terminar un duelo, los 2 jugadores son enviados al spawn ejecutando este comando como ellos mismos
+# (se ejecuta justo después de restaurar su inventario y ubicación).
+spawn-after-duel:
+  enabled: true
+  command: "spawn"   # sin "/". Puedes usar %player%
+  run-as: player     # player = lo ejecuta el jugador | console = lo ejecuta la consola (ej: command: "spawn %player%")
+  debug: true        # muestra en consola qué pasó con cada jugador al terminar el duelo
+  delay-ticks: 5     # espera tras restaurarlo (20 ticks = 1 segundo)
+  # Comandos de CONSOLA que se ejecutan por jugador cuando TERMINA el duelo (y otra vez justo antes del spawn)
+  # para quitarle el estado de combate/PvP que bloquea el teletransporte. Usa %player%.
+  # PvPManager se maneja automáticamente (no hace falta ponerlo aquí). Para otros plugins agrega su comando.
+  untag-commands: []
+
+rules:
+  lock-armor: true          # No permitir quitarse/cambiar la armadura durante el duelo
+  lock-offhand: false       # No permitir mover la mano secundaria
+  allow-drop: false         # Permitir tirar objetos
+  allow-pickup: false       # Permitir recoger objetos
+  allow-block-break: false
+  allow-block-place: false
+  allow-cobweb: true        # Permitir poner telarañas durante el combate (ignora protecciones); se borran al terminar
+  max-cobwebs: 100          # Máximo de telarañas por duelo (0 = sin límite)
+  hunger: false             # false = el hambre no baja durante el duelo
+  freeze-during-countdown: true
+  # Comandos permitidos durante un duelo (sin "/")
+  allowed-commands:
+    - cwduels leave
+    - cwd leave
+
+rewards:
+  enabled: false
+  # Comandos ejecutados desde consola al ganador. Placeholder: %player%
+  commands:
+    - "say %player% ganó un duelo"
+
+# Sonidos (nombre de sonido de Minecraft, ej: block.note_block.pling). Vacío = desactivado.
+sounds:
+  click: "ui.button.click"
+  match-found: "entity.player.levelup"
+  countdown: "block.note_block.hat"
+  start: "entity.ender_dragon.growl"
+  win: "entity.player.levelup"
+  lose: "entity.villager.no"
+  invite: "block.note_block.pling"

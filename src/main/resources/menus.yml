@@ -1,0 +1,67 @@
+# Menús de CraftWarDuels. Todos los textos admiten colores (&a, &#ff0000).
+
+main:
+  title: "&8Duelos &7| &cCraftWar"
+  size: 27
+  filler:
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+  items:
+    search:
+      slot: 11
+      material: DIAMOND_SWORD
+      name: "&a&lBUSCAR DUELO"
+      lore:
+        - "&7Entra a la cola y pelea contra"
+        - "&7otro jugador al azar."
+        - ""
+        - "&eClick para buscar"
+    friend:
+      slot: 13
+      material: PLAYER_HEAD
+      name: "&b&lDUELO CON AMIGO"
+      lore:
+        - "&7Reta a un jugador conectado."
+        - ""
+        - "&eClick para elegir rival"
+    close:
+      slot: 15
+      material: BARRIER
+      name: "&c&lCERRAR"
+      lore:
+        - "&7Cierra este menú."
+
+friends:
+  title: "&8Elige a quién retar"
+  size: 54
+  player-item:
+    name: "&e%player%"
+    lore:
+      - "&7Click para enviar una invitación."
+  previous:
+    slot: 45
+    material: ARROW
+    name: "&ePágina anterior"
+  next:
+    slot: 53
+    material: ARROW
+    name: "&ePágina siguiente"
+  back:
+    slot: 49
+    material: BARRIER
+    name: "&cVolver"
+  empty:
+    slot: 22
+    material: PAPER
+    name: "&7No hay jugadores disponibles"
+
+# Títulos del panel de administración
+admin:
+  title: "&8Admin &7| &cCraftWarDuels"
+  npcs-title: "&8Admin &7| NPCs"
+  arenas-title: "&8Admin &7| Arenas"
+  arena-title: "&8Arena: %name%"
+  kits-title: "&8Admin &7| Kits"
+  kit-title: "&8Kit: %name%"
+  duels-title: "&8Admin &7| Partidas"
+  config-title: "&8Admin &7| Configuración"

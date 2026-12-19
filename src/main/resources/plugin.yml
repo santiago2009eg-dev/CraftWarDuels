@@ -1,0 +1,22 @@
+name: CraftWarDuels
+version: ${project.version}
+main: com.craftwarmc.duels.CraftWarDuels
+api-version: '1.20'
+author: CraftWarMC
+authors: [CraftWarMC]
+description: Sistema completo de duelos PvP con NPCs propios, colas, kits, arenas y restauración de inventario.
+commands:
+  cwduels:
+    description: Comando principal de CraftWarDuels
+    aliases: [cwd]
+    usage: /cwduels
+permissions:
+  craftwarduels.use:
+    description: Usar los duelos (menú, cola, invitaciones)
+    default: true
+  craftwarduels.admin:
+    description: Administrar NPCs, arenas, kits y partidas
+    default: op
+  craftwarduels.bypass.commands:
+    description: Usar cualquier comando durante un duelo
+    default: op
