@@ -1,0 +1,41 @@
+name: Build CraftWarDuels
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - name: Usar espejo de Maven Central (evita el error 429)
+        run: |
+          mkdir -p ~/.m2
+          cat > ~/.m2/settings.xml <<'XML'
+          <settings>
+            <mirrors>
+              <mirror>
+                <id>central-mirror</id>
+                <mirrorOf>central</mirrorOf>
+                <url>https://maven-central.storage-download.googleapis.com/maven2</url>
+              </mirror>
+            </mirrors>
+          </settings>
+          XML
+      - name: Compilar
+        run: |
+          for i in 1 2 3 4 5; do
+            mvn -B -Dmaven.wagon.http.retryHandler.count=5 clean package && exit 0
+            echo "Intento $i falló, reintentando en 45s..."
+            sleep 45
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CraftWarDuels
+          path: target/CraftWarDuels-*.jar
